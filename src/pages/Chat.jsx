@@ -4,6 +4,18 @@ import ChatBubble from "../components/ChatBubble";
 import TypingIndicator from "../components/TypingIndicator";
 import { sendMessage, initSession } from "../lib/api";
 
+function ChatHeader() {
+  return (
+    <header className="chat-header">
+      <img src="/logo.svg" alt="Nutri-Soins logo" className="chat-header-logo" />
+      <div className="chat-header-text">
+        <span className="chat-header-name">NUTRI<em>SOINS</em></span>
+        <span className="chat-header-tagline">Votre espace confidentiel</span>
+      </div>
+    </header>
+  );
+}
+
 export default function Chat() {
   const { token } = useParams();
   const [messages, setMessages] = useState([]);
@@ -79,9 +91,7 @@ export default function Chat() {
   if (error && messages.length === 0) {
     return (
       <div className="chat-container">
-        <header className="chat-header">
-          <h1>Nutri-Soins</h1>
-        </header>
+        <ChatHeader />
         <div className="chat-error">
           <div className="error-icon">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -98,10 +108,7 @@ export default function Chat() {
 
   return (
     <div className="chat-container">
-      <header className="chat-header">
-        <h1>Nutri-Soins</h1>
-        <p>Votre espace d'échange confidentiel</p>
-      </header>
+      <ChatHeader />
 
       <div className="chat-messages">
         {messages.map((msg, i) => (
@@ -126,11 +133,11 @@ export default function Chat() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Écrivez votre réponse..."
+            placeholder="Écrivez votre réponse…"
             disabled={loading}
             autoFocus
           />
-          <button type="submit" disabled={loading || !input.trim()}>
+          <button type="submit" disabled={loading || !input.trim()} aria-label="Envoyer">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="22" y1="2" x2="11" y2="13" />
               <polygon points="22 2 15 22 11 13 2 9 22 2" />
